@@ -40,28 +40,47 @@ body {
 
 // Collapsible sections on the Resources page (collapsed by default).
 details.resource-section {
-  margin-bottom: 0.5em;
+  margin: 0;
+
+  // Space between the intro paragraph and the first section.
+  &:first-of-type { margin-top: 1.5em; }
 
   > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    padding: 0.3em 0;
     cursor: pointer;
     list-style: none;
 
     &::-webkit-details-marker { display: none; }
 
     h2 {
-      display: inline;
+      margin: 0;
+      padding: 0;
       border-bottom: none;
     }
 
+    // Arrow sits in its own column so wrapped titles stay aligned.
     &::before {
       content: "\25B8";
-      display: inline-block;
-      width: 1em;
+      flex: none;
+      width: 0.8em;
+      font-size: 1.25em;
+      line-height: 1;
       transition: transform 0.15s ease;
     }
+
+    &:hover h2 { text-decoration: underline; }
   }
 
   &[open] > summary::before {
     transform: rotate(90deg);
   }
+
+  // Line content up under the title text, and leave room before the next section.
+  &[open] > :not(summary) {
+    margin-left: 1.5em;
+  }
+  &[open] { padding-bottom: 0.75em; }
 }

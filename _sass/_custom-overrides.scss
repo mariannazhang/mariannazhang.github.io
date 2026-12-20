@@ -37,3 +37,31 @@ body {
   // footer is hidden entirely.
   padding-bottom: 0 !important;
 }
+
+// Collapsible sections on the Resources page (collapsed by default).
+details.resource-section {
+  margin-bottom: 0.5em;
+
+  > summary {
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    h2 {
+      display: inline;
+      border-bottom: none;
+    }
+
+    &::before {
+      content: "\25B8";
+      display: inline-block;
+      width: 1em;
+      transition: transform 0.15s ease;
+    }
+  }
+
+  &[open] > summary::before {
+    transform: rotate(90deg);
+  }
+}
